@@ -124,6 +124,49 @@
             border-radius: 8px;
             margin-top: 1rem;
         }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            body { padding: 1.5rem; }
+            .container { padding: 2rem; max-width: 100%; }
+            h1 { font-size: 1.5rem; }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            body { padding: 1rem; align-items: flex-start; padding-top: 2rem; }
+            .container {
+                padding: 1.25rem;
+                border-radius: 12px;
+                margin: auto;
+            }
+            h1 { font-size: 1.35rem; }
+            .subtitle { font-size: 0.85rem; margin-bottom: 1.5rem; }
+            .form-group { margin-bottom: 1rem; }
+            input[type="number"] {
+                padding: 0.875rem 1rem;
+                font-size: 16px; /* Prevents zoom on iOS */
+                min-height: 44px;
+            }
+            .btn {
+                padding: 0.875rem;
+                min-height: 48px;
+                font-size: 1rem;
+            }
+            .result { padding: 1.25rem; margin-top: 1.5rem; }
+            .result h3 { font-size: 1.1rem; }
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            body { padding: 0.75rem; }
+            .container { padding: 1rem; }
+            h1 { font-size: 1.2rem; }
+        }
+
+        /* Prevent horizontal scroll */
+        html { overflow-x: hidden; }
+        body { overflow-x: hidden; }
     </style>
 </head>
 <body>
