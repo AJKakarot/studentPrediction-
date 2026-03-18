@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 2.5rem;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .hint {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 0.25rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result.pass {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .result.fail {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .result h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .result .confidence {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .error {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Performance Prediction</h1>
+        <p class="subtitle">Enter student details to predict pass/fail outcome</p>
+
+        <form method="POST" action="/predict">
+            <div class="form-group">
+                <label for="study_time">Study Time (hours per week)</label>
+                <input type="number" id="study_time" name="study_time" 
+                       min="1" max="4" step="0.5" value="{{ study_time or 2 }}"
+                       placeholder="1-4 hours" required>
+                <div class="hint">1 = &lt;2h, 2 = 2-5h, 3 = 5-10h, 4 = &gt;10h</div>
+            </div>
+            <div class="form-group">
+                <label for="attendance_pct">Attendance (%)</label>
+                <input type="number" id="attendance_pct" name="attendance_pct" 
+                       min="0" max="100" step="0.1" value="{{ attendance_pct or 85 }}"
+                       placeholder="0-100" required>
+                <div class="hint">Percentage of classes attended</div>
+            </div>
+            <div class="form-group">
+                <label for="prev_marks">Previous Marks (out of 20)</label>
+                <input type="number" id="prev_marks" name="prev_marks" 
+                       min="0" max="20" step="0.1" value="{{ prev_marks or 12 }}"
+                       placeholder="0-20" required>
+                <div class="hint">Average of previous exam scores</div>
+            </div>
+            <button type="submit" class="btn">Predict Performance</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result show {{ 'pass' if prediction == 'Pass' else 'fail' }}">
+            <h3>Prediction: {{ prediction }}</h3>
+            <p class="confidence">Confidence: {{ confidence }}%</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

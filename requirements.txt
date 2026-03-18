@@ -1,0 +1,13 @@
+# Student Performance Prediction - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web framework
+Flask>=3.0.0
+
+# Production WSGI server for Render deployment
+gunicorn>=21.0.0
+
+# Machine learning
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
