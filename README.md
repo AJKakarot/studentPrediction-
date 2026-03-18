@@ -91,7 +91,7 @@ Open http://localhost:5000 in your browser.
 4. Configure:
    - **Environment**: Python 3
    - **Build Command**: `pip install -r requirements.txt && python train_model.py`
-   - **Start Command**: `gunicorn app:app`
+   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT`
    - **Instance Type**: Free (or paid for production)
 
 ### Render Requirements
